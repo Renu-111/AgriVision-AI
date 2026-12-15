@@ -1,0 +1,23 @@
+# Fill these values after we inspect your actual dataset.
+project_title:
+dataset_root:
+output_root:
+models_root:
+
+# Use verified class names only. Do not guess or merge labels yet.
+class_names: []
+
+# Folder-name patterns will be configured after inspecting the real folder tree.
+phone_folder_patterns: []
+microscopic_folder_patterns: []
+
+# Image dimensions and split strategy will be selected later.
+image_width:
+image_height:
+train_fraction:
+validation_fraction:
+test_fraction:
+random_seed:
+
+# Keep specimen/group identifier if the dataset provides one.
+group_id_column:

@@ -1,0 +1,16 @@
+epoch,phase,train_loss,train_acc,val_loss,val_acc
+1,Phase 1 (Frozen Backbone),2.1376,6.72,2.1058,13.79
+2,Phase 1 (Frozen Backbone),2.062,15.97,2.1005,31.03
+3,Phase 1 (Frozen Backbone),2.0212,32.77,2.1017,34.48
+4,Phase 1 (Frozen Backbone),1.9343,38.66,2.0903,41.38
+5,Phase 1 (Frozen Backbone),1.906,43.7,2.0837,41.38
+6,Phase 1 (Frozen Backbone),1.8539,45.38,2.0636,51.72
+7,Phase 1 (Frozen Backbone),1.776,60.5,2.0626,48.28
+8,Phase 1 (Frozen Backbone),1.7302,67.23,2.085,48.28
+9,Phase 2 (Fine-Tuning),1.7289,68.91,2.0775,51.72
+10,Phase 2 (Fine-Tuning),1.7024,71.43,2.0852,48.28
+11,Phase 2 (Fine-Tuning),1.6731,73.11,2.0866,48.28
+12,Phase 2 (Fine-Tuning),1.6622,71.43,2.0888,48.28
+13,Phase 2 (Fine-Tuning),1.6229,72.27,2.0752,51.72
+14,Phase 2 (Fine-Tuning),1.6457,68.91,2.0842,51.72
+15,Phase 2 (Fine-Tuning),1.5825,78.15,2.0724,51.72

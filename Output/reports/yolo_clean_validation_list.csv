@@ -1,0 +1,20 @@
+filename,pilot_class_id,original_class_id,class_label,image_modality,specimen_group_id,current_boxes,status_note
+Carpophilus dimidiatus(SB) DORSAL.tif,1,2,carpophilius dimidiatus (sap beetle_SB),microscopic,SB_micro_plate_01,1,complete
+Carpophilus dimidiatus(SB) S.tif,1,2,carpophilius dimidiatus (sap beetle_SB),microscopic,SB_micro_plate_01,1,complete
+Carpophilus dimidiatus(SB) V.tif,1,2,carpophilius dimidiatus (sap beetle_SB),microscopic,SB_micro_plate_01,1,complete
+IMG20261014120209.jpg,0,0,Callosobruchus sp (pulse beetle_PB),phone,IMG20261014120209,8,complete
+IMG20261014120530.jpg,3,4,Oryzaephilus surinamensis (saw tooth beetle_STB),phone,IMG20261014120530,4,complete
+IMG20261014120615.jpg,3,4,Oryzaephilus surinamensis (saw tooth beetle_STB),phone,IMG20261014120615,4,complete
+IMG20261014121325.jpg,2,3,Lasioderma serricorne (cigarette beetle_CB),phone,IMG20261014121325,4,complete
+IMG20261014121929.jpg,5,6,Sitophilus sp (maize weevil_SZ),phone,IMG20261014121929,1,complete
+IMG20261014122058.jpg,5,6,Sitophilus sp (maize weevil_SZ),phone,IMG20261014122058,4,complete
+IMG20261014122322.jpg,0,0,Callosobruchus sp (pulse beetle_PB),phone,IMG20261014122322,1,complete
+IMG20261014122659.jpg,1,2,carpophilius dimidiatus (sap beetle_SB),phone,IMG20261014122659,4,suitable_for_annotation_needs_+1_box
+IMG20261014122738.jpg,1,2,carpophilius dimidiatus (sap beetle_SB),phone,IMG20261014122738,3,suitable_for_annotation_needs_+2_boxes
+IMG20261014123814.jpg,0,0,Callosobruchus sp (pulse beetle_PB),phone,IMG20261014123814,3,complete
+IMG20261014124026.jpg,0,0,Callosobruchus sp (pulse beetle_PB),phone,IMG20261014124026,1,complete
+IMG_0012.jpg,0,0,Callosobruchus sp (pulse beetle_PB),microscopic,PB_specimen_12,1,complete
+Tribolium sp(RFB) D (2).tif,6,7,Tribolium sp (rust red flour beetle_RFB),microscopic,RFB_micro_plate_01,1,complete
+Tribolium sp(RFB) D.tif,6,7,Tribolium sp (rust red flour beetle_RFB),microscopic,RFB_micro_plate_01,1,complete
+Tribolium sp(RFB) S .tif,6,7,Tribolium sp (rust red flour beetle_RFB),microscopic,RFB_micro_plate_01,1,complete
+Tribolium sp(RFB) V.tif,6,7,Tribolium sp (rust red flour beetle_RFB),microscopic,RFB_micro_plate_01,1,complete

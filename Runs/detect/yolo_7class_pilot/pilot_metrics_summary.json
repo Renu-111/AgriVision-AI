@@ -1,0 +1,67 @@
+{
+  "best_weights": "c:\\Users\\Renuka\\Desktop\\agri\\Runs\\detect\\yolo_7class_pilot\\weights\\best.pt",
+  "overall": {
+    "precision": 0.7879,
+    "recall": 0.8195,
+    "mAP50": 0.7991,
+    "mAP50_95": 0.6259
+  },
+  "per_class": [
+    {
+      "class_id": 0,
+      "class_name": "Callosobruchus sp (pulse beetle_PB)",
+      "precision": 0.7774,
+      "recall": 0.9524,
+      "mAP50": 0.8844,
+      "mAP50_95": 0.6954
+    },
+    {
+      "class_id": 1,
+      "class_name": "carpophilius dimidiatus (sap beetle_SB)",
+      "precision": 0.6947,
+      "recall": 0.7,
+      "mAP50": 0.5395,
+      "mAP50_95": 0.4451
+    },
+    {
+      "class_id": 2,
+      "class_name": "Lasioderma serricorne (cigarette beetle_CB)",
+      "precision": 0.803,
+      "recall": 0.75,
+      "mAP50": 0.9117,
+      "mAP50_95": 0.8033
+    },
+    {
+      "class_id": 3,
+      "class_name": "Oryzaephilus surinamensis (saw tooth beetle_STB)",
+      "precision": 0.9531,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50_95": 0.6983
+    },
+    {
+      "class_id": 4,
+      "class_name": "Rhyzopertha dominica (lesser grain borer_LGB)",
+      "precision": 0.5342,
+      "recall": 0.7189,
+      "mAP50": 0.6143,
+      "mAP50_95": 0.4456
+    },
+    {
+      "class_id": 5,
+      "class_name": "Sitophilus sp (maize weevil_SZ)",
+      "precision": 0.9876,
+      "recall": 1.0,
+      "mAP50": 0.995,
+      "mAP50_95": 0.8223
+    },
+    {
+      "class_id": 6,
+      "class_name": "Tribolium sp (rust red flour beetle_RFB)",
+      "precision": 0.7654,
+      "recall": 0.6154,
+      "mAP50": 0.6537,
+      "mAP50_95": 0.4709
+    }
+  ]
+}

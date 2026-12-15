@@ -1,0 +1,13 @@
+filename,original_split,scientific_species_name,common_name,yolo_class_id,exact_labelimg_class_label,specimen_group_id,current_label_status,exclusion_reason
+IMG20261014115840.jpg,train,Callosobruchus sp.,Pulse beetle (PB),0,Callosobruchus sp (pulse beetle_PB),PB_specimen_01,missing_label_file,intentionally_unannotated_overlapping_or_unclear_specimens
+IMG20261014124210.jpg,train,Callosobruchus sp.,Pulse beetle (PB),0,Callosobruchus sp (pulse beetle_PB),IMG20261014124210,missing_label_file,intentionally_unannotated_dense_overlapping_cluster
+IMG20261014124448.jpg,train,Carpophilus dimidiatus,Sap beetle (SAPB),1,carpophilius dimidiatus (sap beetle_SAPB),IMG20261014124448,missing_label_file,intentionally_unannotated_sapb_damaged_overlapping_or_uncertain
+IMG20261014124452.jpg,train,Carpophilus dimidiatus,Sap beetle (SAPB),1,carpophilius dimidiatus (sap beetle_SAPB),IMG20261014124452,empty_label_file,intentionally_unannotated_empty_label_sapb_mixed_appearance_or_damaged
+IMG20261014124505.jpg,train,Carpophilus dimidiatus,Sap beetle (SAPB),1,carpophilius dimidiatus (sap beetle_SAPB),IMG20261014124505,empty_label_file,intentionally_unannotated_empty_label_sapb_damaged_or_unclear
+IMG20261014124513.jpg,train,Carpophilus dimidiatus,Sap beetle (SAPB),1,carpophilius dimidiatus (sap beetle_SAPB),IMG20261014124513,missing_label_file,intentionally_unannotated_sapb_blur_or_unclear_specimens
+IMG20261014124544.jpg,train,Carpophilus dimidiatus,Sap beetle (SAPB),1,carpophilius dimidiatus (sap beetle_SAPB),IMG20261014124544,missing_label_file,intentionally_unannotated_sapb_sparse_or_unclear_specimens
+IMG20261014124613.jpg,train,Carpophilus dimidiatus,Sap beetle (SAPB),1,carpophilius dimidiatus (sap beetle_SAPB),IMG20261014124613,missing_label_file,intentionally_unannotated_sapb_unclear_or_damaged_specimens
+IMG20261014124722.jpg,train,Carpophilus dimidiatus,Sap beetle (SAPB),1,carpophilius dimidiatus (sap beetle_SAPB),IMG20261014124722,missing_label_file,intentionally_unannotated_sapb_overlapping_or_damaged_specimens
+IMG20261014122136.jpg,val,Sitophilus sp.,Maize weevil (SZ),6,Sitophilus sp (maize weevil_SZ),IMG20261014122136,missing_label_file,intentionally_unannotated_dense_overlapping_cluster
+IMG20261014124712.jpg,val,Carpophilus dimidiatus,Sap beetle (SAPB),1,carpophilius dimidiatus (sap beetle_SAPB),IMG20261014124712,missing_label_file,intentionally_unannotated_sapb_unclear_or_damaged_specimens
+IMG20261014124723_01.jpg,val,Carpophilus dimidiatus,Sap beetle (SAPB),1,carpophilius dimidiatus (sap beetle_SAPB),IMG20261014124723_01,missing_label_file,intentionally_unannotated_sapb_overlapping_or_damaged_specimens

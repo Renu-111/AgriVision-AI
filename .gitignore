@@ -1,0 +1,63 @@
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+.venv/
+venv/
+env/
+ENV/
+.pytest_cache/
+.mypy_cache/
+
+# Secrets & Environment Variables
+.env
+.env.*
+*.pem
+*.key
+*secret*
+*token*
+*password*
+
+# OS & Editor Files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Raw Datasets & Derived YOLO Image/Label Datasets (Excluded from Git)
+Original Images/
+Excel/
+dataset_yolo/
+dataset_yolo_pilot/
+dataset_yolo_7class_pilot/
+dataset_yolo_7class_exp2/
+dataset_yolo_7class_test_eval/
+
+# Ultralytics, Matplotlib & Temporary Caches / Backups / Contact Sheets
+.yolo/
+Output/.matplotlib/
+Output/backups/
+Output/reports/audit_contact_sheets/
+*.cache
+*.tmp
+*.log
+yolov8n.pt
+
+# Large Training Runs (Ignore all except selected final YOLOv8n checkpoint & summary metrics)
+Runs/*
+!Runs/detect/
+Runs/detect/*
+!Runs/detect/yolo_7class_pilot/
+Runs/detect/yolo_7class_pilot/*
+!Runs/detect/yolo_7class_pilot/weights/
+Runs/detect/yolo_7class_pilot/weights/*
+!Runs/detect/yolo_7class_pilot/weights/best.pt
+!Runs/detect/yolo_7class_pilot/results.csv
+!Runs/detect/yolo_7class_pilot/results.png
+!Runs/detect/yolo_7class_pilot/confusion_matrix_normalized.png
+!Runs/detect/yolo_7class_pilot/pilot_metrics_summary.json

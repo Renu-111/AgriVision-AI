@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Generated data and model artifacts
+Output/*
+!Output/**/.gitkeep
+Models/*
+!Models/**/.gitkeep
+
+# Keep original dataset out of version control
+Original_Dataset/*
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

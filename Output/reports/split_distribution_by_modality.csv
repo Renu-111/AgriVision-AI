@@ -1,0 +1,4 @@
+image_modality,test,train,val,Total
+microscopic,5,32,9,46
+phone,22,87,20,129
+Total,27,119,29,175

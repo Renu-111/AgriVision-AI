@@ -1,0 +1,11 @@
+folder_name,total_images,total_size_mb,extensions,phone_count,microscopic_count,unknown_count,valid_count,corrupted_count,unsupported_count
+All species_Microscopic,33,411.55,{'.tif': 33},0,33,0,33,0,0
+Callosobruchus sp _PB,51,641.81,{'.jpg': 51},51,0,0,51,0,0
+Carpophilus dimidiatus _SAP B,12,133.23,{'.jpg': 12},12,0,0,12,0,0
+Carpophilus dimidiatus _SB,16,186.2,{'.jpg': 16},16,0,0,16,0,0
+Lasioderma serricorne _CB,7,69.03,{'.jpg': 7},7,0,0,7,0,0
+Oryzaephilus surinamensis _STB,13,148.93,{'.jpg': 13},13,0,0,13,0,0
+Pulse beetle_Callosobruchus,14,30.57,"{'.jpg': 13, '.cr3': 1}",0,13,1,13,0,1
+Rhyzopertha dominica _LGB,8,89.91,{'.jpg': 8},8,0,0,8,0,0
+Sitophilus sp _SZ,18,198.23,{'.jpg': 18},18,0,0,18,0,0
+Tribolium sp _RFB,9,113.5,{'.jpg': 9},9,0,0,9,0,0

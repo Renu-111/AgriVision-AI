@@ -1,0 +1,60 @@
+# Project Configuration
+# Research Project: Identification of Different Insect Species Stored in Grain Using Artificial Intelligence
+
+project_title: "Identification of Different Insect Species Stored in Grain Using Artificial Intelligence"
+version: "1.0.0"
+
+# Workspace Paths (relative to project root 'agri')
+paths:
+  dataset_root: "Original Images/Health card"
+  excel_file: "Excel/Insect_Dataset_Working_Template.xlsx"
+  output_dir: "Output"
+  reports_dir: "Output/reports"
+  models_dir: "Models"
+  annotations_dir: "annotations"
+  docs_dir: "docs"
+  code_dir: "Code"
+  tests_dir: "tests"
+
+# Species Folders Identified in Dataset
+species_folders:
+  - "All species_Microscopic"
+  - "Callosobruchus sp _PB"
+  - "Carpophilus dimidiatus _SAP B"
+  - "Carpophilus dimidiatus _SB"
+  - "Lasioderma serricorne _CB"
+  - "Oryzaephilus surinamensis _STB"
+  - "Pulse beetle_Callosobruchus"
+  - "Rhyzopertha dominica _LGB"
+  - "Sitophilus sp _SZ"
+  - "Tribolium sp _RFB"
+
+# Heuristics for Modality Identification
+modality_detection:
+  phone_patterns:
+    - "IMG202"
+    - "phone"
+  microscopic_patterns:
+    - "microscopic"
+    - "microscope"
+    - ".tif"
+    - ".tiff"
+  uncertain_default: "unknown"
+
+# Image Specifications
+images:
+  valid_extensions:
+    - ".jpg"
+    - ".jpeg"
+    - ".png"
+    - ".tif"
+    - ".tiff"
+    - ".cr3"
+  target_size: [224, 224]
+
+# Experiment Settings (for future training phase)
+splits:
+  train_fraction: 0.70
+  validation_fraction: 0.15
+  test_fraction: 0.15
+  random_seed: 42
