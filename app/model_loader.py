@@ -12,7 +12,8 @@ from pathlib import Path
 from typing import Dict, Tuple, List, Optional, Any
 import numpy as np
 import pandas as pd
-from PIL import Image
+from PIL import Image, ImageOps
+import cv2
 import torch
 import torch.nn as nn
 import torchvision.models as models
@@ -255,62 +256,124 @@ def load_yolo_model(checkpoint_path: Optional[Path] = None):
 def predict_yolo_insects(
     yolo_model: Any,
     image_input: Any,
-    conf_threshold: float = 0.25,
+    conf_threshold: float = 0.35,
+    iou_threshold: float = 0.45,
     agnostic_nms: bool = True,
+    max_box_area_frac: float = 0.15,
 ) -> Dict[str, Any]:
     """
     Runs YOLOv8n object detection on a PIL image or path.
-    Returns annotated RGB PIL image, detection list, and species count summary.
+    Applies EXIF orientation normalization, filters oversized full-image boxes,
+    and renders tight individual bounding boxes in the exact image coordinates.
     """
     if isinstance(image_input, (str, Path)):
-        pil_img = Image.open(image_input).convert("RGB")
+        pil_img = Image.open(image_input)
     elif isinstance(image_input, Image.Image):
-        pil_img = image_input.convert("RGB")
+        pil_img = image_input
     else:
-        pil_img = Image.fromarray(np.asarray(image_input)).convert("RGB")
+        pil_img = Image.fromarray(np.asarray(image_input))
+
+    pil_img = ImageOps.exif_transpose(pil_img).convert("RGB")
+    img_w, img_h = pil_img.size
+    img_area = float(max(1, img_w * img_h))
 
     results = yolo_model.predict(
         source=pil_img,
         imgsz=640,
         conf=float(conf_threshold),
+        iou=float(iou_threshold),
         agnostic_nms=bool(agnostic_nms),
         device="cpu",
         verbose=False,
     )
     res = results[0]
 
-    # Ultralytics plot() returns BGR numpy array; convert to RGB PIL Image
-    annotated_bgr = res.plot(labels=True, conf=True)
-    annotated_rgb = annotated_bgr[:, :, ::-1]
-    annotated_pil = Image.fromarray(annotated_rgb)
+    # Render only accepted boxes onto an RGB copy of pil_img in exact (img_w, img_h) coordinates
+    canvas_bgr = cv2.cvtColor(np.array(pil_img), cv2.COLOR_RGB2BGR)
+    box_thickness = max(2, int(min(img_w, img_h) / 350))
+    font_scale = max(0.5, min(img_w, img_h) / 1400.0)
+    font_thickness = max(1, int(box_thickness * 0.7))
+
+    PALETTE = [
+        (34, 197, 94),    # 0: PB
+        (249, 115, 22),   # 1: SB
+        (168, 85, 247),   # 2: CB
+        (6, 182, 212),    # 3: STB
+        (59, 130, 246),   # 4: LGB
+        (239, 68, 68),    # 5: SZ
+        (236, 72, 153),   # 6: RFB
+    ]
 
     detections: List[Dict[str, Any]] = []
     species_counts: Dict[str, int] = {}
+    filtered_oversized_count = 0
 
     if res.boxes is not None and len(res.boxes) > 0:
-        for idx, box in enumerate(res.boxes, 1):
+        for box in res.boxes:
             cid = int(box.cls.item())
             conf = float(box.conf.item())
-            x1, y1, x2, y2 = [round(float(v), 1) for v in box.xyxy[0].tolist()]
+            x1, y1, x2, y2 = [float(v) for v in box.xyxy[0].tolist()]
+            x1 = max(0.0, min(float(img_w - 1), x1))
+            y1 = max(0.0, min(float(img_h - 1), y1))
+            x2 = max(0.0, min(float(img_w - 1), x2))
+            y2 = max(0.0, min(float(img_h - 1), y2))
+
+            bw = max(0.0, x2 - x1)
+            bh = max(0.0, y2 - y1)
+            if bw <= 1.0 or bh <= 1.0:
+                continue
+
+            area_frac = (bw * bh) / img_area
+            if area_frac > float(max_box_area_frac):
+                filtered_oversized_count += 1
+                continue
+
+            box_idx = len(detections) + 1
             short_name = YOLO_SHORT_NAMES[cid] if 0 <= cid < len(YOLO_SHORT_NAMES) else f"Class {cid}"
             full_name = YOLO_CLASS_NAMES[cid] if 0 <= cid < len(YOLO_CLASS_NAMES) else str(cid)
             info = CLASS_INFO.get(YOLO_TO_INFO_IDX.get(cid, -1), {})
 
+            # Draw individual tight bounding box and label
+            rgb_col = PALETTE[cid % len(PALETTE)]
+            bgr_col = (rgb_col[2], rgb_col[1], rgb_col[0])
+            ix1, iy1, ix2, iy2 = int(round(x1)), int(round(y1)), int(round(x2)), int(round(y2))
+            cv2.rectangle(canvas_bgr, (ix1, iy1), (ix2, iy2), bgr_col, box_thickness)
+
+            label_text = f"#{box_idx} {short_name} {conf * 100:.0f}%"
+            (tw, th), baseline = cv2.getTextSize(label_text, cv2.FONT_HERSHEY_SIMPLEX, font_scale, font_thickness)
+            ty1 = max(0, iy1 - th - baseline - 6)
+            cv2.rectangle(canvas_bgr, (ix1, ty1), (min(img_w - 1, ix1 + tw + 6), iy1), bgr_col, -1)
+            cv2.putText(
+                canvas_bgr,
+                label_text,
+                (ix1 + 3, max(th + 2, iy1 - baseline - 3)),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                font_scale,
+                (255, 255, 255),
+                font_thickness,
+                cv2.LINE_AA,
+            )
+
             species_counts[short_name] = species_counts.get(short_name, 0) + 1
             detections.append({
-                "box_id": idx,
+                "box_id": box_idx,
                 "class_id": cid,
                 "short_name": short_name,
                 "class_name": full_name,
                 "scientific_name": info.get("scientific_name", "N/A"),
                 "confidence": conf,
                 "confidence_percentage": conf * 100.0,
-                "bbox_xyxy": [x1, y1, x2, y2],
+                "bbox_xyxy": [round(x1, 1), round(y1, 1), round(x2, 1), round(y2, 1)],
+                "area_percentage": round(area_frac * 100.0, 2),
             })
+
+    annotated_pil = Image.fromarray(cv2.cvtColor(canvas_bgr, cv2.COLOR_BGR2RGB))
 
     return {
         "annotated_image": annotated_pil,
         "detections": detections,
         "species_counts": species_counts,
         "total_detections": len(detections),
+        "filtered_oversized_count": filtered_oversized_count,
+        "image_size": (img_w, img_h),
     }

@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Dict, Tuple, List, Optional, Any
 import numpy as np
 import pandas as pd
-from PIL import Image
+from PIL import Image, ImageOps
 import streamlit as st
 
 # Ensure project root is in sys.path
@@ -137,8 +137,9 @@ def main():
     )
 
     selected_model_name = "ResNet50"
-    yolo_conf_threshold = 0.25
+    yolo_conf_threshold = 0.35
     yolo_agnostic_nms = True
+    yolo_max_box_area = 0.15
     if analysis_mode == "Single Model Inference":
         selected_model_name = st.sidebar.selectbox(
             "Select Classification Model:",
@@ -147,11 +148,21 @@ def main():
             help="Choose which trained neural network architecture to run.",
         )
     elif analysis_mode == "YOLOv8n Insect Detection (7-Class)":
+        yolo_image_mode = st.sidebar.radio(
+            "Photograph Type:",
+            [
+                "Standard Photo (Multiple / Small Insects)",
+                "Microscopic Slide (Single Full-Frame Specimen)",
+            ],
+            index=0,
+            help="Standard mode rejects oversized full-image boxes (>15% area) caused by non-insect/grain backgrounds.",
+        )
+        yolo_max_box_area = 0.15 if yolo_image_mode.startswith("Standard") else 0.85
         yolo_conf_threshold = st.sidebar.slider(
             "Detection Confidence Threshold:",
-            min_value=0.10,
+            min_value=0.15,
             max_value=0.90,
-            value=0.25,
+            value=0.35,
             step=0.05,
             help="Minimum confidence score required to display a detected bounding box.",
         )
@@ -180,7 +191,7 @@ def main():
         )
         if uploaded_file is not None:
             try:
-                image_to_process = Image.open(uploaded_file)
+                image_to_process = ImageOps.exif_transpose(Image.open(uploaded_file))
                 image_name = uploaded_file.name
             except Exception as e:
                 st.sidebar.error(f"Error opening uploaded image: {e}")
@@ -203,7 +214,7 @@ def main():
             full_sample_path = PROJECT_ROOT / rel_path
             if full_sample_path.exists():
                 try:
-                    image_to_process = Image.open(full_sample_path)
+                    image_to_process = ImageOps.exif_transpose(Image.open(full_sample_path))
                     image_name = full_sample_path.name
                 except Exception as e:
                     st.sidebar.error(f"Error reading sample image: {e}")
@@ -414,6 +425,7 @@ def main():
                         image_to_process,
                         conf_threshold=yolo_conf_threshold,
                         agnostic_nms=yolo_agnostic_nms,
+                        max_box_area_frac=yolo_max_box_area,
                     )
                 except Exception as e:
                     st.error(f"YOLO detection failed: {e}")
@@ -431,6 +443,13 @@ def main():
                 use_container_width=True,
             )
 
+            if det_res.get("filtered_oversized_count", 0) > 0:
+                st.warning(
+                    f"Suppressed {det_res['filtered_oversized_count']} oversized full-image box(es) "
+                    f"(> {int(yolo_max_box_area * 100)}% of image area). "
+                    "If this is a single-insect microscopic slide, switch Photograph Type to 'Microscopic Slide' in the sidebar."
+                )
+
             if det_res["detections"]:
                 st.markdown("#### 📋 Detected Insects & Confidence Scores")
                 det_rows = []
@@ -440,6 +459,7 @@ def main():
                         "Predicted Species": d["short_name"],
                         "Scientific Name": d["scientific_name"],
                         "Confidence (%)": round(d["confidence_percentage"], 2),
+                        "Box Area (%)": d["area_percentage"],
                         "BBox [x1, y1, x2, y2]": str(d["bbox_xyxy"]),
                     })
                 st.dataframe(pd.DataFrame(det_rows), use_container_width=True, hide_index=True)
@@ -450,7 +470,10 @@ def main():
                 )
                 st.dataframe(count_df, use_container_width=True, hide_index=True)
             else:
-                st.info("No insects detected above the selected confidence threshold. Try lowering the threshold in the sidebar.")
+                st.info(
+                    "No reliable individual insects detected above the current threshold. "
+                    "Non-insect images (e.g., plain grain or background) do not produce forced insect predictions."
+                )
 
     # SCIENTIFIC GUIDANCE & DISCLAIMER NOTICES
     st.markdown("""
